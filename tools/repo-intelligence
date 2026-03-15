@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+# AI-Native Repo Intelligence V18.3
+# Precise indexing for Python/JS/TS only.
+
+echo "# Code Index" > CODE_INDEX.md
+find . -maxdepth 5 -type f \
+\( -name "*.py" -o -name "*.ts" -o -name "*.js" \) \
+| grep -vE "node_modules|\.git|\.venv|vault|logs" | while read file
+do
+    echo "## $file" >> CODE_INDEX.md
+    grep -E "^class |^def |^function " "$file" >> CODE_INDEX.md 2>/dev/null
+    echo "" >> CODE_INDEX.md
+done
+
+echo "# Module Summary" > MODULE_SUMMARY.md
+ls -d */ | grep -vE "node_modules|\.git|\.venv|vault|logs" | while read d
+do
+    echo "## $d" >> MODULE_SUMMARY.md
+    ls "$d" | head -n 30 >> MODULE_SUMMARY.md
+    echo "" >> MODULE_SUMMARY.md
+done
+
+echo "# Dependency Graph" > DEPENDENCY_GRAPH.md
+find . -maxdepth 5 -type f \
+\( -name "*.py" -o -name "*.ts" -o -name "*.js" \) \
+| grep -vE "node_modules|\.git|\.venv|vault|logs" | while read file
+do
+    echo "### File: $file" >> DEPENDENCY_GRAPH.md
+    grep -E "^import |from .* import " "$file" >> DEPENDENCY_GRAPH.md 2>/dev/null
+    echo "" >> DEPENDENCY_GRAPH.md
+done

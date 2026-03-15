@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+# AI-Native Context Compression V18.3
+# Handles large repo state for AI consumption.
+
+echo "# Repository Summary" > REPO_SUMMARY.md
+ls -d */ | grep -vE "node_modules|\.git|\.venv|vault|logs" >> REPO_SUMMARY.md
+
+echo "" >> REPO_SUMMARY.md
+echo "Modules Overview:" >> REPO_SUMMARY.md
+
+echo "# Module Abstracts" > MODULE_ABSTRACTS.md
+ls -d */ | grep -vE "node_modules|\.git|\.venv|vault|logs" | while read d
+do
+    echo "## $d" >> MODULE_ABSTRACTS.md
+    ls "$d" | head -n 15 >> MODULE_ABSTRACTS.md
+    echo "" >> MODULE_ABSTRACTS.md
+done

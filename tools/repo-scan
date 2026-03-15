@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# AI-Native Repo Scan V18.3
+# Refined to avoid "Big Bang" data issues.
+
+echo "Scanning repository..."
+
+echo "# Repository Map" > REPO_MAP.md
+tree -L 3 -I "node_modules|.git|dist|build|.next|__pycache__|.venv|vault|logs" >> REPO_MAP.md
+
+echo "" >> REPO_MAP.md
+echo "Key Infrastructure Files:" >> REPO_MAP.md
+
+find . -maxdepth 3 -type f \
+\( -name "*.ts" -o -name "*.js" -o -name "*.py" -o -name "*.toml" -o -name "*.yaml" -o -name "*.md" \) \
+| grep -vE "node_modules|\.git|\.venv|vault|logs|DEPENDENCY_GRAPH" \
+| head -n 50 >> REPO_MAP.md
